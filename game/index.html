@@ -1,0 +1,91 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GUANGSHAN · Tea & Lanterns</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Brush;src:url(brush.ttf)}
+:root{--cream:#fff0cf;--ink:#203d3b;--red:#d7472d;--gold:#f3c772}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#efd4a6;color:var(--cream);font-family:Georgia,serif;user-select:none}
+canvas:first-child{display:block}
+.panel{background:linear-gradient(140deg,#1d4141ed,#173b40e6);border:1px solid #e6c5838a;box-shadow:0 12px 32px #1b2c3480;backdrop-filter:blur(3px)}
+#top{position:absolute;top:18px;left:20px;padding:12px 17px 12px;border-radius:6px 18px 6px 6px;min-width:270px;max-width:385px}
+#brand{font-family:Brush;font-size:31px;line-height:1;color:#fbe0a0}
+#subtitle{font:600 10px Arial,sans-serif;letter-spacing:3px;color:#deaf7c;margin-top:6px}
+#chapter{font:700 10px Arial,sans-serif;letter-spacing:1.4px;color:#f6c978;margin-top:12px;text-transform:uppercase}
+#task{font:17px Georgia,serif;margin:7px 0 4px;line-height:1.35}
+#meta{font:10px Arial,sans-serif;letter-spacing:1px;opacity:.75}
+#mapwrap{position:absolute;right:20px;top:20px;width:204px;text-align:center}
+#map{width:188px;height:188px;border:6px solid #f2dcaf;border-radius:50%;box-shadow:0 8px 28px #192e3799;cursor:pointer;background:#c1bd89}
+#mapnote{font:10px Arial,sans-serif;letter-spacing:1.5px;background:#244447e6;padding:6px;margin:4px auto;border-radius:12px}
+#compass{position:absolute;right:239px;top:32px;border-radius:50%;width:47px;height:47px;display:grid;place-items:center;font-size:27px;color:#f8dc94}
+#compassNeedle{display:inline-block;transition:transform .1s}
+#range{position:absolute;right:231px;top:86px;font:600 11px Arial,sans-serif;letter-spacing:1px;padding:8px;border-radius:4px}
+#toast{position:absolute;top:22%;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.35s;padding:12px 25px;border-radius:25px;text-align:center;font:600 14px Arial,sans-serif;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#prompt{position:absolute;bottom:111px;left:50%;transform:translateX(-50%) translateY(16px);padding:13px 24px;border-radius:30px;opacity:0;pointer-events:none;transition:.25s;cursor:pointer;font:600 15px Arial,sans-serif;white-space:nowrap}
+#prompt.visible{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.key{display:inline-flex;justify-content:center;align-items:center;background:#eddbb0;color:#2d3b39;border-radius:5px;padding:5px 8px;min-width:26px;font:700 12px Arial,sans-serif;margin-right:9px}
+#bar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;border-radius:13px;padding:10px 14px;white-space:nowrap}
+button{cursor:pointer;color:var(--cream);background:#e3ae6333;border:1px solid #edd09766;border-radius:6px;padding:10px 13px;letter-spacing:1px;font:700 11px Arial,sans-serif}
+button:hover{background:#f5cf7977}
+#hint{font:11px Arial,sans-serif;opacity:.82;white-space:nowrap}
+#log{position:absolute;top:50%;left:50%;transform:translate(-50%,-48%) scale(.96);width:min(760px,90vw);max-height:85vh;overflow:auto;opacity:0;pointer-events:none;transition:.25s;padding:26px 34px 30px;border-radius:8px}
+#log.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+#log header{display:flex;justify-content:space-between}
+#log h1{font:48px Brush;margin:0;color:#ffd988}
+#log p{line-height:1.5}
+#journal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stamp{min-height:83px;border:1px dashed #dcc6986e;border-radius:6px;opacity:.48;display:flex;gap:13px;align-items:center;padding:12px}
+.stamp.found{opacity:1;border:1px solid #e1c48e}
+.stamp span{font-size:31px}.stamp small{font:12px Arial,sans-serif}
+#storage{font:10px Arial,sans-serif;opacity:.6;letter-spacing:1px}
+@media(max-width:900px){#top{min-width:0;max-width:300px}#hint{display:none}#mapwrap{transform:scale(.79);transform-origin:top right}#compass,#range{display:none}}
+</style>
+<body>
+<div id="top" class="panel"><div id="brand">光山 · 茶与灯</div><div id="subtitle">GUANGSHAN  /  TEA & LANTERNS</div><div id="chapter"></div><div id="task"></div><div id="cnTask" style="font:13px Microsoft YaHei,Arial,sans-serif;color:#f7dcad;margin:6px 0"></div><div id="meta"><span id="journey"></span>　·　<span id="phase"></span></div></div>
+<div id="mapwrap"><canvas id="map" width="320" height="320"></canvas><div id="mapnote">MAP · CLICK DISCOVERED PLACE</div></div>
+<div id="compass" class="panel"><span id="compassNeedle">◆</span></div><div id="range" class="panel"></div>
+<div id="toast" class="panel"></div><div id="perf" class="panel" style="display:none;position:absolute;bottom:86px;right:16px;padding:8px 10px;border-radius:6px;font:12px monospace;color:#d9eed3"></div><div id="prompt" class="panel"><span class="key">E</span><span id="promptText"></span></div>
+<div id="bar" class="panel"><button id="guide">G  FOLLOW ROUTE</button><button id="bike">B  BICYCLE</button><button id="journalButton">M  TRAVELOGUE</button><button id="quality">Q / AUTO</button><button id="stats">FPS</button><span id="hint">WASD / ARROWS MOVE　·　DRAG LOOK　·　SCROLL ZOOM　·　Z/X TURN</span></div>
+<div id="finale" class="panel" style="display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,90vw);border-radius:24px;padding:35px;text-align:center;z-index:20">
+<div style="font-size:13px;letter-spacing:4px;color:#f6ce83">FESTIVAL COMPLETE</div>
+<div style="font-family:Brush,Microsoft YaHei;font-size:52px;color:#ffe4a4;margin:17px 0">光山年味</div>
+<div style="font:18px Georgia;color:#fff2da">Eight lights shine. The troupe is home.</div>
+<p id="finaleStats" style="font:14px Arial;line-height:1.9;color:#fad9a4"></p>
+<p style="font:14px Microsoft YaHei,Arial"> 新年快乐！继续游历，寻找隐藏花灯。</p>
+<button id="continueWorld" style="background:#ebc67b;color:#203d3b;margin-top:10px;padding:12px 22px">CONTINUE EXPLORING</button>
+</div><div id="log" class="panel"><header><h1>光山游记 · Travelogue</h1><button id="close">CLOSE ×</button></header><p>Welcome, traveler. Follow the golden diamond, or roam freely across six places. Bring in the new year together.</p><div id="journal"></div><p>Three hidden golden lights reward curious riders with a faster bicycle. Press N after the opera to change between day and night. Press G to ride the safest route; steer to take over. The drum, fan and sash may be found in any order.</p><p id="storage"></p><button id="restart">START A NEW FESTIVAL</button></div>
+<script src="three.min.js"></script>
+<script src="atlas.js"></script>
+<script src="terrain.js"></script>
+<script src="studio.js"></script>
+<script src="paths.js"></script>
+<script src="horizon.js"></script>
+<script src="orchard.js"></script>
+<script src="eaves.js"></script>
+<script src="weather.js"></script>
+<script src="lanterns.js"></script>
+<script src="signs.js"></script>
+<script src="town.js"></script>
+<script src="highlands.js"></script>
+<script src="lakeshore.js"></script>
+<script src="sanctuaries.js"></script>
+<script src="opera.js"></script>
+<script src="traveler.js"></script>
+<script src="cycle.js"></script>
+<script src="pathheap.js"></script>
+<script src="motion.js"></script>
+<script src="save.js"></script>
+<script src="camera.js"></script>
+<script src="route.js"></script>
+<script src="quests.js"></script>
+<script src="neighbors.js"></script>
+<script src="keepsakes.js"></script>
+<script src="discovery.js"></script>
+<script src="waypoints.js"></script>
+<script src="map.js"></script>
+<script src="navigation.js"></script>
+<script src="hud.js"></script>
+<script src="controls.js"></script>
+<script src="bootstrap.js"></script>
