@@ -2,60 +2,109 @@
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/bently20191014-collab/guangshan-tea-lanterns/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![reward](https://make.fun/badge/best-open-world-game-20261224-0000/bently20191014-collab/guangshan-tea-lanterns/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 
-# GUANGSHAN: Tea & Lanterns | V2 Dot handoff
+# GUANGSHAN: Tea & Lanterns 光山·茶与灯
 
-This independently rebuilt version starts from the previously delivered V1 source, not the inaccessible suspended Devin V2 workspace. V1 is retained unchanged. Open **game/index.html** in Chrome or Edge; all assets are local. No server or installation is required.
+A bright, warm open-world walk through **Guangshan, Henan** — the hometown
+behind the game. You are a young person who has come home for the New Year:
+pick spring tea on the Dasu Mountain terraces, carry it into the county town,
+help the Huagu opera troupe recover its lost props, and light eight fortune
+lanterns as night falls.
 
-## V2 additions
+**Play it:** open `game/index.html` in a desktop browser. That is the whole
+install — one self-contained file, fully offline, zero network requests, no
+assets, no CDN. (Canvas 2.5D oblique projection, hand-drawn vector art.)
 
-- Reworked terrain and distant ridges, tea rows, town storefronts, stone paving, water shader, sails, lakeshore vegetation, temple courtyards and day/night lighting.
-- More compact bilingual task panel, six named travelogue stamps and a satisfying finale with continued exploration.
-- Actual 1080p hardware-accelerated FPS verification on NVIDIA GeForce GTX 1080 (see QA.md). Press **Q** to cycle AUTO/HIGH/MEDIUM/LOW, or click the quality button. Press **F** or click FPS for actual frame timings, render resolution and draw count. Automatic render scaling changes internal resolution to preserve smoothness.
-- Original four-chapter quest, optional guided cycling, three hidden lanterns, local save and zero external network requests are preserved.
-- Browser regression procedure: run tests/browser_hardware_qa.py with Python Playwright installed and a hardware-accelerated Windows Chrome or Edge. The script runs the entire game using real controls, re-captures four screenshots, checks save/reload/reset and emits hardware-qa.json. It changes only its own fresh browser context and output files.
-- Private delivery, no competition submission or wallet signing. The original transcript qualification issue remains; do not fabricate provenance. The title and county spelling are Guangshan / 光山.
+## The world
 
-# 光山 · 茶与灯 / GUANGSHAN: Tea & Lanterns
+One traversable map (3600 × 2600 world units) with a road network connecting
+six landmarks, each with a codex entry unlocked by walking near it:
 
-An original, silent, single-player, low-poly 3D open-world festival game. This is a **fictionalized** landscape inspired by Guangshan, China, not a reconstruction of real buildings or geography. Everything the browser loads is inside `game/`; no account, backend, network request, telemetry, music or audio assets.
-
-## Play
-
-Open `game/index.html` in desktop Chrome directly, including while offline. Start in the county town looking down its lantern avenue. The yellow floating diamond and red minimap route mark your current destination. Complete four chapters: gather three spring tea shoots in Dasushan; bring them to the tea shop in town; recover three flower-drum opera props near the shrine, lake and temple in any order and return them to Mei; then light eight numbered festival lanterns along the town avenue. Remain free to roam afterward. Six sites have collectible stamps; three secret golden lanterns grant a faster bicycle.
-
-| Key | Action |
+| Landmark | What you will see |
 |---|---|
-| W/A/S/D or arrow keys | Walk or steer |
-| Mouse drag; wheel | Look around; zoom |
-| E or Space | Interact when prompted |
-| B | Get on/off bicycle |
-| G | Follow/stop the plotted safe route; steering takes control |
-| Z / X | Rotate camera |
-| M | Travelogue and discoveries |
-| N | Switch day/night after the opera begins |
+| 大苏山茶园 Dasu Tea Terraces | Six contour terraces, tea-bush rows, mist, summit flag |
+| 泼陂湖 Pobei Lake | Blue lake, fishing boat, reeds, sparkle |
+| 净居寺 Jingju Temple | Golden double-eave hall, 5-storey pagoda, the famous 同根三异树 (three trees, one root) |
+| 司马光祠 Sima Guang Memorial | Memorial hall, the famous vat （缸） and stone, 警枕 stele |
+| 花鼓戏台 Huagu Opera Stage | Red curtain, performers, drums, bunting |
+| 光山县城 Guangshan Town | Tea shop, inn, bookshop, lantern shop, paifang gate |
 
-Click a discovered place on the minimap to pin a side trip. Pedaling is faster on roads; completing the secret-light collection increases road speed. Follow-road is optional: any objective may be reached manually. Your progress and position are stored in this browser's localStorage. Travelogue > “Start a new festival” resets after confirmation. If storage is disabled, play continues for this visit.
+Plus rice paddies, blossom trees, pines, seven named NPCs, drifting clouds
+and cloud shadows, falling petals, and a day–night cycle (press **N**).
 
-## Build
+## How to play
 
-Use Node.js 22.18 or later, standard library only:
+- **Move:** WASD / arrow keys, or click (and hold) to walk there. **Shift** to run.
+- **N** toggles day/night, **C** opens the landmark codex, **H** reopens the title.
+- The gold star on the minimap and the bouncing **!** marker (with distance)
+  always point at the current objective.
 
-```sh
-node --test tests/game.test.mjs
-mkdir -p out
-MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+### Quest chain (4 chapters, then free roam)
 
-The official, unmodified `vendor/makefun-game.ts` is SHA-256 `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129`. The root entrypoint uses it to copy `game/` and `screenshots/` to `/output` (or `MAKEFUN_OUTPUT_DIR`) and write the official deterministic `dossier.json`. Verify equal output hashes by rebuilding into clean separate directories. Opening `game/index.html` does not require running the build.
+1. **采春茶 Pick spring tea** — collect 5 glowing tea baskets on the Dasu terraces.
+2. **送茶进城 Deliver the tea** — carry it to the tea shop in Guangshan town.
+3. **找回行头 Recover the props** — the opera troupe lost its drumsticks
+   (Pobei Lake), fan (Sima Guang Memorial) and headdress (Jingju Temple);
+   bring all three back to the Huagu stage.
+4. **点亮福灯 Light the fortune lanterns** — night falls; walk to each of the
+   8 lanterns in town and by the stage to light it. Ending screen, then free
+   exploration and codex completion (6/6).
 
-## Originality and licenses
+Progress (stage + codex) is kept in `localStorage`.
 
-All level layout, procedural meshes, silhouettes, UI, prose and game logic were made for this project. Author-created code and art are MIT under `LICENSE`. The only third-party runtime is Three.js r159 (MIT, `game/THREE-LICENSE.txt`) vendored as `game/three.min.js`. The brush subset is Ma Shan Zheng from Google Fonts under SIL OFL 1.1 (`game/OFL.txt`). The separate official make.fun kit file is supplied byte-for-byte as required and has its own upstream terms. No commercial characters, assets, music or synthetic audio are used. Future audio can be added only as a separately opt-in feature; the delivered game is silent.
+## Screenshots
 
-## Official rules and submission gate
+`screenshots/` holds four real headless-Chromium renders of the game at
+1280×720 (JPEG, each ≤ 256 KiB), staged deterministically through the game's
+own URL parameters — `game/index.html?scene=town|tea|lake|night` places the
+player, camera, quest stage and time of day in the real game; nothing is
+composited or edited:
 
-The official [bounty brief](https://make.fun/bounty/best-open-world-game-20261224-0000), [requirements](https://make.fun/api/competitions/best-open-world-game-20261224-0000/requirements) and [agent guide](https://make.fun/skill.md) were checked on 2026-12-24. Official entries close **2026-12-27 00:00 UTC**; the project's internal candidate target is **2026-12-26 12:00 UTC**. The webpage's brief says “public GitHub repository (or a source bundle),” whereas the API lists `repo_url` and `commit_sha` for a public repository as *required* fields. This private/local handoff is not a submitted entry and is intentionally not eligible for entry as-is. No wallet signing, fees, uploads or publication were performed.
+1. `01-town-mountain.jpg` — county town, paifang gate, Dasu ranges on the
+   horizon, minimap + quest marker (cover).
+2. `02-tea-terraces.jpg` — tea terraces, collectible spring tea, tea picker.
+3. `03-lake-temple.jpg` — Jingju Temple + pagoda beside Pobei Lake, prop marker.
+4. `04-night-lanterns.jpg` — night town, lit fortune lanterns, next-lantern marker.
 
-The official rules require authentic session transcripts, instruction files and a system prompt/run record. Before any submission, the owner must obtain the authentic full Devin session record and all associated child sessions from the platform, verify that the official kit `bundle` imports it, and use its `--redact` / `--redact-secret-file` facility to remove personal details and credentials before reviewing the bundle. Do **not** synthesize transcript text or invent token usage. The [guide](https://make.fun/skill.md) warns that `--devin-cloud` can fetch only chat, without tool calls, file edits or per-request usage; such an export may fail provenance gates. The published `handed_over_places: none` means a self-exported handover cannot claim a paid place. If an adequate native record cannot be exported, do not assert eligibility or submit. The screenshots are direct browser captures, not generated composites. All submission, repository-publication and external actions remain gated on explicit owner review.
+## Source structure — please read honestly
 
-See `QA.md` for measured checks and limitations.
+- `game/index.html` (~47 KB) is the **complete playable runtime**, inlined in
+  one file so it runs offline with no build step and no requests.
+- `src/` contains 22 small single-responsibility TypeScript modules
+  (`world/`, `player/`, `quests/`, `ui/`, `systems/`, `render/`, `audio/`,
+  `input/`) that mirror the runtime's systems one-to-one: same landmark
+  coordinates, road polylines, quest data, movement/camera math and palettes,
+  each with a one-line header stating its responsibility. They are the
+  readable modular outline of the game. **They are not bundled or executed**
+  — there is no build pipeline; the shipped game is the inlined runtime.
+  Rendering routines that are long canvas drawing code are represented in
+  `src/` by their data, palettes and layout constants with a pointer to the
+  runtime implementation.
+
+## Verified (headless Chromium, 1280×720)
+
+- Loads with **zero console errors** and **zero network requests**
+  (only the local `file://` document itself).
+- Keyboard movement moves the player; the full quest chain was driven
+  end-to-end (5 tea → tea shop → 3 props → stage → 8 lanterns → win state,
+  codex 6/6) through the game's proximity logic.
+- `game/index.html` is well under the 1 MiB limit; all four screenshots are
+  1280×720 and under 256 KiB.
+
+## Still needed for an actual make.fun submission
+
+This folder is a playable fallback package only. **Nothing has been
+submitted.** To enter the bounty, the following still have to happen, by the
+account owner:
+
+1. Create a **public GitHub repository after the contest start** (or prepare
+   a source bundle), with this `LICENSE` at the root.
+2. Add the contest kit: root **`main.ts`** (Node 22 standard library only)
+   plus **`vendor/makefun-game.ts` copied unmodified** from the official
+   kit, generating `dossier.json` and copying `game/` + `screenshots/` to
+   `/output`, byte-identical across two sandbox runs. (The kit file was not
+   available when this fallback was built, so it is deliberately not faked.)
+3. Attach the **AI-agent session transcripts** used to build the game
+   (sessions started after the contest opened, ≤ 200 MB).
+4. **Sign the entry message with the owner's Solana wallet** (prize USDC is
+   paid to that wallet) and submit on make.fun before the deadline
+   (Beijing 2026-12-27 08:00), respecting the daily/total submission limits.
